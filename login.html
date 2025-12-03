@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login — Sistema de Licenças</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .login-wrap{max-width:420px;margin:80px auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+    .login-wrap h2{margin:0 0 12px;font-size:20px}
+    .login-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    .msg{color:#c00;margin-top:8px;font-size:14px}
+    .enter-btn{display:block;width:100%;margin-top:14px;padding:10px;border-radius:6px;border:0;background:var(--primary);color:#fff;font-weight:600;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="login-wrap">
+      <h2>Entrar no Sistema</h2>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="user">Usuário</label>
+          <input id="user" type="text" required>
+        </div>
+        <div class="form-group">
+          <label for="pass">Senha</label>
+          <input id="pass" type="password" required>
+        </div>
+        <div class="login-actions">
+          <button type="submit" class="btn btn-primary">Entrar</button>
+          <button type="button" id="cancelLogin" class="btn btn-secondary">Cancelar</button>
+        </div>
+        <div id="loginMsg" class="msg" aria-live="polite"></div>
+      </form>
+
+      <button id="enterBtn" class="enter-btn">Entrar</button>
+
+      <p style="margin-top:12px;font-size:13px;color:#555">Use <strong>admin / 1234</strong> (exemplo).</p>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const msg = document.getElementById('loginMsg');
+
+    function onAuthSuccess(user) {
+      localStorage.setItem('auth', JSON.stringify({ user }));
+      location.href = 'company.html';
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const user = document.getElementById('user').value.trim();
+      const pass = document.getElementById('pass').value.trim();
+      if (!user || !pass) { msg.textContent = 'Preencha usuário e senha.'; return; }
+      if (user === 'admin' && pass === '1234') {
+        onAuthSuccess(user);
+      } else {
+        msg.textContent = 'Usuário ou senha inválidos.';
+      }
+    });
+
+    document.getElementById('cancelLogin').addEventListener('click', () => {
+      document.getElementById('user').value = '';
+      document.getElementById('pass').value = '';
+      msg.textContent = '';
+    });
+
+    document.getElementById('enterBtn').addEventListener('click', () => {
+      if (typeof form.requestSubmit === 'function') form.requestSubmit();
+      else form.querySelector('button[type="submit"]').click();
+    });
+  </script>
+</body>
+</html>

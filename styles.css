@@ -1,0 +1,33 @@
+// ...existing code...
+:root{--primary:#2463eb;--muted:#666;}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f5f7fb;color:#222}
+.container{max-width:1100px;margin:24px auto;padding:20px;background:#fff;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+header h1{margin:0 0 6px;font-size:22px}
+.main-content{display:flex;gap:20px;flex-wrap:wrap}
+.form-section{flex:1 1 360px;padding:10px}
+.list-section{flex:2 1 600px;padding:10px}
+.form-group{margin-bottom:10px}
+.form-group label{display:block;margin-bottom:6px;font-size:13px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:8px;border:1px solid #d7dce9;border-radius:4px}
+.form-actions{display:flex;gap:8px;margin-top:10px}
+.btn{padding:8px 12px;border-radius:6px;border:0;cursor:pointer}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-secondary{background:#e6eefc;color:#000}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.search-box{display:flex;gap:6px}
+.search-box input{min-width:200px}
+.filters{display:flex;gap:8px;margin-bottom:10px}
+.license-stats{display:flex;gap:12px;margin-bottom:12px}
+.stat-card{background:#f3f6ff;padding:10px;border-radius:6px;min-width:80px;text-align:center}
+.licenses-list .license-item{border:1px solid #eef1f8;padding:10px;border-radius:6px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.license-item h3{margin:0;font-size:16px}
+.badge{background:#eef3ff;padding:3px 6px;border-radius:4px;font-size:12px;margin-left:8px}
+.status.ativa{color:green} .status.vencida{color:red} .status.renovacao{color:orange} .status.suspensa{color:#ba5}
+.license-actions button{margin-left:6px}
+.modal{display:none;position:fixed;z-index:50;left:0;top:0;width:100%;height:100%;overflow:auto;background:rgba(0,0,0,0.4)}
+.modal-content{background:#fff;margin:80px auto;padding:20px;border-radius:8px;max-width:600px;position:relative}
+.modal .close{position:absolute;right:12px;top:8px;font-size:24px;cursor:pointer}
+.obs{color:#444;margin-top:6px;font-size:13px}
+@media(max-width:800px){.main-content{flex-direction:column}}
+/* ...existing code... */

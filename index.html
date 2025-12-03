@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Controle de Licenças</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- checa autenticação antes de mostrar a app -->
+    <script>
+      try {
+        const a = localStorage.getItem('auth');
+        if (!a) location.replace('login.html');
+      } catch (e) {
+        location.replace('login.html');
+      }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Sistema de Controle de Licenças</h1>
+            <p>Registro e gerenciamento de licenças e permissões da empresa</p>
+
+            <!-- área do usuário / logout -->
+            <div style="position:absolute;right:20px;top:18px;text-align:right;">
+              <div id="userInfo" style="font-size:14px;color:#333"></div>
+              <button id="logoutBtn" class="btn btn-secondary" style="margin-top:6px;">Sair</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Formulário de Cadastro -->
+            <section class="form-section">
+                <h2>Cadastrar Nova Licença</h2>
+                <form id="licenseForm">
+                    <div class="form-group">
+                        <label for="licenseName">Nome da Licença:</label>
+                        <input type="text" id="licenseName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="licenseType">Tipo de Licença:</label>
+                        <select id="licenseType" required>
+                            <option value="">Selecione o tipo</option>
+                            <option value="operacao">Licença de Operação</option>
+                            <option value="ambiental">Licença Ambiental</option>
+                            <option value="sanitaria">Licença Sanitária</option>
+                            <option value="alvara">Alvará de Funcionamento</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issuingBody">Órgão Emissor:</label>
+                        <input type="text" id="issuingBody" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="licenseNumber">Número da Licença:</label>
+                        <input type="text" id="licenseNumber" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="issueDate">Data de Emissão:</label>
+                        <input type="date" id="issueDate" required min="2025-12-03">
+                        <div id="issueError" class="msg" style="display:none;margin-top:6px;color:#c00;font-size:13px"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="expiryDate">Data de Validade:</label>
+                        <input type="date" id="expiryDate" required min="2025-12-03">
+                        <div id="expiryError" class="msg" style="display:none;margin-top:6px;color:#c00;font-size:13px"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status:</label>
+                        <select id="status" required>
+                            <option value="ativa">Ativa</option>
+                            <option value="vencida">Vencida</option>
+                            <option value="renovacao">Em Renovação</option>
+                            <option value="suspensa">Suspensa</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responsible">Responsável:</label>
+                        <input type="text" id="responsible" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="observations">Observações:</label>
+                        <textarea id="observations" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="registerBtn" class="btn btn-primary">Cadastrar</button>
+                        <button type="button" id="clearForm" class="btn btn-secondary">Limpar</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Lista de Licenças -->
+            <section class="list-section">
+                <div class="section-header">
+                    <h2>Licenças Cadastradas</h2>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Buscar licenças...">
+                        <button id="searchBtn" class="btn btn-secondary">🔍</button>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <select id="statusFilter">
+                        <option value="">Todos os status</option>
+                        <option value="ativa">Ativa</option>
+                        <option value="vencida">Vencida</option>
+                        <option value="renovacao">Em Renovação</option>
+                        <option value="suspensa">Suspensa</option>
+                    </select>
+                    
+                    <select id="typeFilter">
+                        <option value="">Todos os tipos</option>
+                        <option value="operacao">Licença de Operação</option>
+                        <option value="ambiental">Licença Ambiental</option>
+                        <option value="sanitaria">Licença Sanitária</option>
+                        <option value="alvara">Alvará de Funcionamento</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="license-stats">
+                    <div class="stat-card">
+                        <h3>Total</h3>
+                        <span id="totalLicenses">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Ativas</h3>
+                        <span id="activeLicenses">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Vencidas</h3>
+                        <span id="expiredLicenses">0</span>
+                    </div>
+                </div>
+
+                <div id="licensesList" class="licenses-list">
+                    <!-- As licenças serão inseridas aqui via JavaScript -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Modal de Edição -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Editar Licença</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <!-- Os mesmos campos do formulário principal serão preenchidos aqui -->
+            </form>
+        </div>
+    </div>
+
+    <script>
+      // mostra usuário logado e logout
+
+      (function(){
+        try {
+          const a = JSON.parse(localStorage.getItem('auth') || 'null');
+          const userInfo = document.getElementById('userInfo');
+          if (a && a.user && userInfo) userInfo.textContent = 'Olá, ' + a.user;
+        } catch(e){}
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('auth');
+            location.href = 'login.html';
+          });
+        }
+      })();
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "sistema-controle-licencas",
+  "version": "1.0.0",
+  "description": "Sistema de Controle de Licenças para registro e gerenciamento de licenças e permissões.",
+  "main": "src/index.html",
+  "scripts": {
+    "start": "live-server src",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "licenças",
+    "gerenciamento",
+    "autenticação"
+  ],
+  "author": "Seu Nome",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "live-server": "^1.2.1"
+  }
+}

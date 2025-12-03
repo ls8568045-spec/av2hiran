@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cadastro de Empresa — Sistema de Licenças</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .card{max-width:700px;margin:60px auto;padding:20px;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+    .card h2{margin:0 0 12px}
+    .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+    .msg{color:#c00;margin-top:8px;font-size:14px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>Cadastro de Empresa</h2>
+      <form id="companyForm">
+        <div class="form-group">
+          <label for="companyName">Nome da Empresa</label>
+          <input id="companyName" type="text" required>
+        </div>
+        <div class="form-group">
+          <label for="companyId">CNPJ / Identificação</label>
+          <input id="companyId" type="text">
+        </div>
+        <div class="form-group">
+          <label for="companyAddress">Endereço</label>
+          <input id="companyAddress" type="text">
+        </div>
+        <div class="form-group">
+          <label for="companyPhone">Telefone</label>
+          <input id="companyPhone" type="text">
+        </div>
+        <div class="form-group">
+          <label for="companyResp">Responsável</label>
+          <input id="companyResp" type="text">
+        </div>
+
+        <div class="actions">
+          <button type="button" id="skipBtn" class="btn btn-secondary">Pular</button>
+          <button type="submit" class="btn btn-primary">Salvar e Continuar</button>
+        </div>
+        <div id="companyMsg" class="msg" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // exige autenticação simples
+    try {
+      if (!localStorage.getItem('auth')) location.replace('login.html');
+    } catch(e){ location.replace('login.html'); }
+
+    const form = document.getElementById('companyForm');
+    const msg = document.getElementById('companyMsg');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const company = {
+        name: document.getElementById('companyName').value.trim(),
+        id: document.getElementById('companyId').value.trim(),
+        address: document.getElementById('companyAddress').value.trim(),
+        phone: document.getElementById('companyPhone').value.trim(),
+        responsible: document.getElementById('companyResp').value.trim(),
+        savedAt: new Date().toISOString()
+      };
+      if (!company.name) { msg.textContent = 'Nome da empresa é obrigatório.'; return; }
+      localStorage.setItem('company', JSON.stringify(company));
+      location.href = 'index.html';
+    });
+
+    document.getElementById('skipBtn').addEventListener('click', () => {
+      location.href = 'index.html';
+    });
+
+    // preencher campos se já existir company salvo
+    (function(){
+      try {
+        const c = JSON.parse(localStorage.getItem('company') || 'null');
+        if (c) {
+          document.getElementById('companyName').value = c.name || '';
+          document.getElementById('companyId').value = c.id || '';
+          document.getElementById('companyAddress').value = c.address || '';
+          document.getElementById('companyPhone').value = c.phone || '';
+          document.getElementById('companyResp').value = c.responsible || '';
+        }
+      } catch(e){}
+    })();
+  </script>
+</body>
+</html>
